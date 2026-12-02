@@ -237,9 +237,9 @@ const DEFAULT_SETTINGS = {
   tagline: 'Furniture • Hotel Contracts • Interior Décor',
   intro:
     'We design, manufacture and install furniture and complete interiors for hotels, resorts, restaurants, offices and homes — from our own workshop, on time and to specification.',
-  phone: '+91 98765 43210',
-  whatsapp: '919876543210',
-  email: 'info@rkdalvi.com',
+  phone: '+91 98221 67587',
+  whatsapp: '919822167587',
+  email: 'rkdalvi016@gmail.com',
   address: 'Workshop & Office, Goa, India',
   map_query: '',
   hours: 'Mon – Sat: 9:30 AM – 7:00 PM\nSunday: By appointment',
@@ -255,7 +255,7 @@ const DEFAULT_SETTINGS = {
   ]),
   about_story:
     'R. K. DALVI started as a small carpentry workshop and has grown into a trusted furniture and interior contractor for hospitality and residential projects. Every piece is built in our own workshop by skilled craftsmen, using quality teak, plywood, veneer and laminates, and installed by our own team.',
-  owner_name: 'R. K. Dalvi',
+  owner_name: 'Rajesh Dalvi',
   owner_title: 'Founder & Proprietor',
   owner_bio:
     'With decades of hands-on experience in furniture manufacturing and site execution, our founder personally oversees every project from the first measurement to the final handover.',
@@ -306,12 +306,25 @@ const DEFAULT_SERVICES = [
 ];
 
 
+// Placeholder values shipped in earlier versions -> the owner's real details.
+// Only rows still holding the old placeholder are changed; anything edited in Settings is kept.
+const PLACEHOLDER_UPDATES = [
+  ['phone', '+91 98765 43210', DEFAULT_SETTINGS.phone],
+  ['whatsapp', '919876543210', DEFAULT_SETTINGS.whatsapp],
+  ['email', 'info@rkdalvi.com', DEFAULT_SETTINGS.email],
+  ['owner_name', 'R. K. Dalvi', DEFAULT_SETTINGS.owner_name],
+];
+
 async function init() {
   if (!remoteUrl) await client.execute('PRAGMA journal_mode = WAL');
   await client.execute('PRAGMA foreign_keys = ON').catch(() => {});
   await client.executeMultiple(SCHEMA);
   await client.batch(
     Object.entries(DEFAULT_SETTINGS).map(([k, v]) => ({ sql: 'INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)', args: [k, v] })),
+    'write'
+  );
+  await client.batch(
+    PLACEHOLDER_UPDATES.map(([k, oldV, newV]) => ({ sql: 'UPDATE settings SET value = ? WHERE key = ? AND value = ?', args: [newV, k, oldV] })),
     'write'
   );
   const cats = (await client.execute('SELECT COUNT(*) AS n FROM categories')).rows[0].n;

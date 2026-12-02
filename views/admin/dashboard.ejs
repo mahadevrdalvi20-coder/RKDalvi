@@ -7,7 +7,7 @@
 
   <% const setup = [];
      if (!s.logo) setup.push(['Upload your logo', '/admin/settings']);
-     if (s.phone === '+91 98765 43210') setup.push(['Add your real phone & WhatsApp number', '/admin/settings']);
+     
      if (!stats.published) setup.push(['Publish your first project', '/admin/projects']);
      if (!s.instagram && !s.facebook && !s.google_business) setup.push(['Add social media / Google Business links', '/admin/settings']); %>
   <% if (setup.length) { %>
