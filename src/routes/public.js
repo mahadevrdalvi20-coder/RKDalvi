@@ -11,6 +11,7 @@ const util = require('../util');
 const notify = require('../notify');
 const storage = require('../storage');
 const auth = require('../auth');
+const chat = require('../chat');
 
 const { ah } = util;
 const router = express.Router();
@@ -290,6 +291,50 @@ router.post(
     } finally {
       cleanup();
     }
+  })
+);
+
+// ---------- chat assistant ----------
+router.post(
+  '/api/chat',
+  ah(async (req, res) => {
+    const s = res.locals.s;
+    if (s.chat_enabled === '0') return res.status(404).json({ error: 'Chat is turned off.' });
+    if (!(await auth.rateLimit(`chat:${req.ip}`, 40, 10 * 60 * 1000))) {
+      return res.status(429).json({ reply: 'You are sending messages very quickly. Please wait a minute, or call / WhatsApp us directly.' });
+    }
+    const history = Array.isArray(req.body && req.body.messages) ? req.body.messages.slice(-12) : [];
+    res.set('Cache-Control', 'no-store').json(await chat.respond(history, s));
+  })
+);
+
+router.post(
+  '/api/chat/callback',
+  ah(async (req, res) => {
+    const b = req.body || {};
+    if (b.website) return res.json({ ok: true }); // honeypot
+    const name = String(b.name || '').trim().slice(0, 100);
+    const mobile = util.normalizeMobile(b.mobile);
+    const city = String(b.city || '').trim().slice(0, 80);
+    const service = String(b.service || '').trim().slice(0, 100) || 'Call back request';
+    if (name.length < 2) return res.status(422).json({ error: 'Please enter your name.' });
+    if (!util.isValidMobile(mobile)) return res.status(422).json({ error: 'Please enter a valid 10-digit mobile number.' });
+    if (!(await auth.rateLimit(`cb:${req.ip}`, 5, 60 * 60 * 1000))) return res.status(429).json({ error: 'Too many requests. Please call or WhatsApp us.' });
+    const transcript = (Array.isArray(b.transcript) ? b.transcript : [])
+      .filter((m) => m && m.role === 'user' && typeof m.content === 'string')
+      .slice(-5)
+      .map((m) => `• ${m.content.slice(0, 300)}`)
+      .join('\n');
+    const message = `Requested a call back from the website chat.${transcript ? `\n\nVisitor asked:\n${transcript}` : ''}`;
+    const info = await db.run(
+      'INSERT INTO enquiries (name, mobile, client_type, service, city, message, ip) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      name, mobile, 'Chat visitor', service, city || 'Not given', message, req.ip || ''
+    );
+    await withTimeout(
+      notify.notifyNewEnquiry({ id: info.lastInsertRowid, name, mobile, email: '', client_type: 'Chat visitor', service, city: city || 'Not given', message }).catch((e) => console.error('[notify]', e)),
+      8000
+    );
+    res.json({ ok: true, reply: `Thank you, ${name.split(' ')[0]}! Our team will call you on ${mobile} soon.` });
   })
 );
 

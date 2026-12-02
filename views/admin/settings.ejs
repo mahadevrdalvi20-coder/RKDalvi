@@ -41,6 +41,13 @@
     </section>
 
     <section class="a-card">
+      <h2 class="h3">Chat assistant</h2>
+      <label class="switch"><input type="checkbox" name="chat_enabled" value="1" <%= s.chat_enabled !== '0' ? 'checked' : '' %>><span class="switch-ui"></span> Show the chat assistant on the website</label>
+      <div class="field mt"><label for="chat_welcome">Welcome message <span class="opt">(optional)</span></label><input id="chat_welcome" name="chat_welcome" maxlength="300" value="<%= s.chat_welcome %>" placeholder="Namaste! 🙏 How can we help with your furniture or interior project?"></div>
+      <p class="hint"><%= process.env.ANTHROPIC_API_KEY ? 'Smart answers (Claude AI) are ON.' : 'Smart answers are off: the assistant answers from your website information. To let it answer any question, add an ANTHROPIC_API_KEY in Vercel → Settings → Environment Variables.' %> Call-back requests from the chat appear under Enquiries.</p>
+    </section>
+
+    <section class="a-card">
       <h2 class="h3">Social links</h2>
       <div class="grid-2">
         <div class="field"><label for="instagram">Instagram URL</label><input id="instagram" name="instagram" type="url" value="<%= s.instagram %>" placeholder="https://instagram.com/…"></div>

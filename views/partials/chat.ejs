@@ -1,0 +1,31 @@
+<% if (s.chat_enabled !== '0') { %>
+<div class="chat" id="rkd-chat" data-welcome="<%= s.chat_welcome || `Namaste! 🙏 I'm the ${s.name} assistant. Ask me about our services, see completed projects, or get a quote.` %>" hidden>
+  <div class="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
+    <header class="chat-head">
+      <span class="chat-avatar" aria-hidden="true">RK</span>
+      <div><strong id="chat-title"><%= s.name %></strong><small><span class="chat-dot"></span> Usually replies instantly</small></div>
+      <button type="button" class="chat-x" data-chat-close aria-label="Close chat"><%- icon('x') %></button>
+    </header>
+    <div class="chat-log" data-chat-log aria-live="polite"></div>
+    <form class="chat-callback" data-chat-callback hidden>
+      <p class="chat-cb-title">Request a call back</p>
+      <input name="name" placeholder="Your name" required maxlength="100" autocomplete="name" aria-label="Your name">
+      <input name="mobile" type="tel" inputmode="numeric" placeholder="10-digit mobile" required maxlength="14" autocomplete="tel-national" aria-label="Mobile number">
+      <input name="city" placeholder="City (optional)" maxlength="80" autocomplete="address-level2" aria-label="City">
+      <div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="chat-cb-actions"><button type="button" class="chat-btn-ghost" data-cb-cancel>Cancel</button><button type="submit" class="chat-btn">Call me back</button></div>
+      <p class="chat-cb-error" data-cb-error></p>
+    </form>
+    <div class="chat-quick" data-chat-quick></div>
+    <form class="chat-input" data-chat-form>
+      <input type="text" name="q" placeholder="Type your question…" maxlength="800" autocomplete="off" aria-label="Type your question">
+      <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+    </form>
+  </div>
+  <button type="button" class="chat-fab" data-chat-open aria-label="Chat with us" aria-expanded="false">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01" stroke-width="2.6"/></svg>
+    <span class="chat-fab-label">Chat with us</span>
+  </button>
+</div>
+<script src="/assets/js/chat.js" defer></script>
+<% } %>

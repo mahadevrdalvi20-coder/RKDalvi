@@ -27,6 +27,12 @@ team, clients, testimonials, registrations) · Contact form with all SRS fields,
 attachments, Google Maps, hours and social links · Privacy policy · sticky Call /
 WhatsApp / Quote bar on phones · works offline for already-viewed pages.
 
+**Chat assistant** — floating "Chat with us" button on every page: answers questions about
+services, shows matching projects, gives contact details and hours, and takes call-back requests
+(saved as enquiries with the usual alerts). Works without any key; set `ANTHROPIC_API_KEY` to let
+Claude answer free-form questions (in English, Hindi, Marathi or Konkani) using only the business's
+own facts. Can be switched off in *Settings → Business*.
+
 **Owner / admin (hidden, secure login)** — First-run owner setup · email + password or
 mobile + OTP login · forgot password · auto-logout after inactivity · add / disable /
 remove extra admins · add projects and upload many photos at once (or with the camera),
@@ -95,6 +101,7 @@ src/storage.js          file storage: Vercel Blob or local disk
 src/backup.js           daily cleanup + JSON backups (Vercel Cron or server timer)
 src/media.js            photo compression, thumbnails, watermark, videos
 src/notify.js           email, push notifications, SMS (OTP)
+src/chat.js             chat assistant (built-in answers + optional Claude)
 src/auth.js             sessions, CSRF, password reset, OTP
 views/                  EJS templates (public/ and admin/)
 public/                 CSS, JS, icons, service worker

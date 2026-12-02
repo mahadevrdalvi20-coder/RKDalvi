@@ -37,6 +37,13 @@ Tips:
   and add private notes (site visit time, requirements…).
 - **Export to Excel (CSV)** downloads all enquiries.
 
+## Chat assistant
+
+Visitors can tap **Chat with us** (bottom-right corner) to ask about your services, see projects and
+get your contact details. If they tap **Request a call back**, their name and number arrive under
+**Enquiries** (marked "Chat visitor") with a notification, like any other enquiry. You can change the
+welcome message or turn the chat off under **Settings → Business → Chat assistant**.
+
 ## Other settings
 
 - **Categories / Services / Testimonials / Clients / Team** — add, edit, reorder or delete.

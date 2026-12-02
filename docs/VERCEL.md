@@ -28,7 +28,7 @@ Both have free tiers that are enough to start (Turso: 5 GB; Blob: a few GB, then
    - `CRON_SECRET` — any long random text (e.g. 32 random letters/numbers). Required for the daily backup job.
    - `BASE_URL` — your final address, e.g. `https://rkdalvi.com` (after adding the domain in step 7).
    - Email alerts (recommended): `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `NOTIFY_EMAILS`.
-   - Optional: `TWILIO_*` (mobile OTP login), `GA_MEASUREMENT_ID`, `ANDROID_SHA256_FINGERPRINTS` (after building the Play app).
+   - Optional: `ANTHROPIC_API_KEY` (lets the chat assistant answer any question with Claude AI; without it the chat answers from your website information), `TWILIO_*` (mobile OTP login), `GA_MEASUREMENT_ID`, `ANDROID_SHA256_FINGERPRINTS` (after building the Play app).
 5. **Redeploy** (*Deployments → … → Redeploy*) so the new variables are used.
 6. Open `https://<your-project>.vercel.app/admin` and **create the owner account immediately**
    (until you do, anyone who opens that page could create it).

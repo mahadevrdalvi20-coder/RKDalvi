@@ -753,7 +753,7 @@ const imageUpload = multer({
 
 const BUSINESS_FIELDS = [
   'name', 'tagline', 'intro', 'phone', 'whatsapp', 'email', 'address', 'map_query', 'hours', 'instagram', 'facebook', 'google_business', 'youtube',
-  'whatsapp_message', 'seo_city', 'seo_description',
+  'whatsapp_message', 'seo_city', 'seo_description', 'chat_welcome',
 ];
 const ABOUT_FIELDS = ['about_story', 'owner_name', 'owner_title', 'owner_bio', 'registrations'];
 
@@ -770,6 +770,7 @@ router.post(
     const set = (k, v) => writes.push(['INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value', k, v]);
     for (const k of BUSINESS_FIELDS) if (b[k] !== undefined) set(k, String(b[k]).trim().slice(0, 2000));
     set('watermark_default', b.watermark_default ? '1' : '0');
+    set('chat_enabled', b.chat_enabled ? '1' : '0');
     const hl = [];
     for (let i = 0; i < 6; i++) {
       const value = String(b[`hl_value_${i}`] || '').trim().slice(0, 20);

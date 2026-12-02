@@ -1,7 +1,7 @@
 {
   "name": "rkdalvi",
   "version": "1.0.0",
-  "description": "R. K. DALVI \u2014 portfolio website, Android app (PWA/TWA) and admin panel",
+  "description": "R. K. DALVI — portfolio website, Android app (PWA/TWA) and admin panel",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -25,6 +25,7 @@
   },
   "homepage": "https://github.com/mahadevrdalvi20-coder/RKDalvi#readme",
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "@fontsource/inter": "^5.3.0",
     "@fontsource/playfair-display": "^5.3.0",
     "@libsql/client": "^0.18.0",
