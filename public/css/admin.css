@@ -282,3 +282,6 @@ a.list-row:hover { background: #fcf8f2; }
 .img-field { display: flex; gap: 12px; align-items: center; }
 .img-field img { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: var(--cream); }
 .admin .empty { background: #fff; }
+
+.cover-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.cover-prev { width: 240px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }

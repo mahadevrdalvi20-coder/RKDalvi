@@ -763,7 +763,10 @@ router.get('/settings', (req, res) => {
 
 router.post(
   '/settings/business',
-  imageUpload.single('logo'),
+  imageUpload.fields([
+    { name: 'logo', maxCount: 1 },
+    { name: 'hero_image', maxCount: 1 },
+  ]),
   ah(async (req, res) => {
     const b = req.body;
     const writes = [];
@@ -781,14 +784,27 @@ router.post(
     const lines = (v) => String(v || '').split('\n').map((x) => x.trim()).filter(Boolean).slice(0, 15);
     if (lines(b.budget_ranges).length) set('budget_ranges', JSON.stringify(lines(b.budget_ranges)));
     if (lines(b.client_types).length) set('client_types', JSON.stringify(lines(b.client_types)));
+    const files = req.files || {};
     const old = res.locals.s.logo;
     if (b.remove_logo) {
       set('logo', '');
       await mediaLib.removeFiles(old);
-    } else if (req.file) {
-      const r = await mediaLib.processSiteImage(req.file.buffer, { maxWidth: 800, keepAlpha: true });
+    } else if (files.logo && files.logo[0]) {
+      const r = await mediaLib.processSiteImage(files.logo[0].buffer, { maxWidth: 800, keepAlpha: true });
       set('logo', r.file);
       await mediaLib.removeFiles(old);
+    }
+    // Home page cover photo
+    const oldHero = [res.locals.s.hero_image, res.locals.s.hero_image_md];
+    if (b.remove_hero_image) {
+      set('hero_image', '');
+      set('hero_image_md', '');
+      await mediaLib.removeFiles(...oldHero);
+    } else if (files.hero_image && files.hero_image[0]) {
+      const r = await mediaLib.processSiteImage(files.hero_image[0].buffer, { maxWidth: 2560, medium: true });
+      set('hero_image', r.file);
+      set('hero_image_md', r.medium);
+      await mediaLib.removeFiles(...oldHero);
     }
     await db.batch(writes);
     res.flash('success', 'Business details saved.');

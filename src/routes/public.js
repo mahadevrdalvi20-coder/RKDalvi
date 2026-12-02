@@ -59,7 +59,7 @@ router.get(
       repo.testimonials(),
       repo.clients(),
     ]);
-    const heroSlides = (featured.length ? featured : recent).filter((p) => p.cover_medium).slice(0, 6);
+    const heroSlides = featured.filter((p) => p.cover_medium).slice(0, 5);
     res.render('public/home', {
       title: '',
       heroSlides,
@@ -68,7 +68,7 @@ router.get(
       categories,
       testimonials: testimonials.slice(0, 6),
       clients,
-      ogImage: heroSlides[0] ? storage.url(heroSlides[0].cover_medium) : '',
+      ogImage: res.locals.s.hero_image ? storage.url(res.locals.s.hero_image) : '/assets/img/cover-default.jpg',
     });
   })
 );

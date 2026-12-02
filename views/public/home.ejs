@@ -2,15 +2,22 @@
 <%- include('../partials/header') %>
 
 <section class="hero">
+  <% const coverFull = s.hero_image ? media(s.hero_image) : '/assets/img/cover-default.jpg';
+     const coverMd = s.hero_image ? media(s.hero_image_md || s.hero_image) : '/assets/img/cover-default-md.webp';
+     const slideCount = 1 + heroSlides.length; %>
   <div class="hero-slides" data-slideshow>
-    <% if (heroSlides.length) { heroSlides.forEach((p, i) => { %>
-      <a class="hero-slide <%= i === 0 ? 'is-active' : '' %>" href="/work/<%= p.slug %>" aria-label="<%= p.title %>">
-        <img src="<%= media(p.cover_medium) %>" alt="<%= p.title %>" <%- i === 0 ? 'fetchpriority="high"' : 'loading="lazy"' %> decoding="async">
+    <div class="hero-slide is-active">
+      <picture>
+        <source media="(max-width: 900px)" srcset="<%= coverMd %>">
+        <img src="<%= coverFull %>" alt="<%= s.name %> — furniture and interiors" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <% heroSlides.forEach((p) => { %>
+      <a class="hero-slide" href="/work/<%= p.slug %>" aria-label="<%= p.title %>">
+        <img src="<%= media(p.cover_medium) %>" alt="<%= p.title %>" loading="lazy" decoding="async">
         <span class="hero-caption"><span class="hc-cat"><%= p.category_name || 'Project' %></span><%= p.title %><% if (p.location) { %> · <%= p.location %><% } %></span>
       </a>
-    <% }) } else { %>
-      <div class="hero-slide is-active hero-empty"></div>
-    <% } %>
+    <% }) %>
   </div>
   <div class="hero-shade"></div>
   <div class="wrap hero-content">
@@ -24,9 +31,9 @@
       <a href="/contact" class="btn btn-outline-light btn-lg"><%- icon('file') %> Get a Quote</a>
     </div>
   </div>
-  <% if (heroSlides.length > 1) { %>
-  <div class="hero-dots" role="tablist" aria-label="Featured projects">
-    <% heroSlides.forEach((p, i) => { %><button class="<%= i === 0 ? 'is-active' : '' %>" aria-label="Show slide <%= i + 1 %>" data-go="<%= i %>"></button><% }) %>
+  <% if (slideCount > 1) { %>
+  <div class="hero-dots" role="tablist" aria-label="Cover and featured projects">
+    <% for (let i = 0; i < slideCount; i++) { %><button class="<%= i === 0 ? 'is-active' : '' %>" aria-label="Show slide <%= i + 1 %>" data-go="<%= i %>"></button><% } %>
   </div>
   <% } %>
 </section>

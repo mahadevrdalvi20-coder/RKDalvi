@@ -72,7 +72,7 @@ async function processProjectPhoto(input, { watermark = false, settings = {} } =
 }
 
 // Generic site image (logo, team, testimonial, client logo, workshop photo)
-async function processSiteImage(input, { maxWidth = 1600, keepAlpha = false, thumb = false } = {}) {
+async function processSiteImage(input, { maxWidth = 1600, keepAlpha = false, thumb = false, medium = false } = {}) {
   const base = newBase();
   let p = sharp(input, { failOn: 'none' }).rotate().resize({ width: maxWidth, height: maxWidth, fit: 'inside', withoutEnlargement: true });
   p = keepAlpha ? p.png({ compressionLevel: 9 }) : p.flatten({ background: '#ffffff' }).jpeg({ quality: 84, mozjpeg: true });
@@ -83,8 +83,13 @@ async function processSiteImage(input, { maxWidth = 1600, keepAlpha = false, thu
     const t = await sharp(out).resize({ width: THUMB_MAX, height: THUMB_MAX, fit: 'inside', withoutEnlargement: true }).webp({ quality: 74 }).toBuffer();
     thumbRef = await storage.savePublic(`${base}-sm.webp`, t, 'image/webp');
   }
+  let mediumRef = null;
+  if (medium) {
+    const m = await sharp(out).resize({ width: MEDIUM_MAX, height: MEDIUM_MAX, fit: 'inside', withoutEnlargement: true }).webp({ quality: 78 }).toBuffer();
+    mediumRef = await storage.savePublic(`${base}-md.webp`, m, 'image/webp');
+  }
   const meta = await sharp(out).metadata();
-  return { file, thumb: thumbRef, width: meta.width, height: meta.height };
+  return { file, thumb: thumbRef, medium: mediumRef, width: meta.width, height: meta.height };
 }
 
 const VIDEO_EXT = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'video/3gpp': '3gp' };

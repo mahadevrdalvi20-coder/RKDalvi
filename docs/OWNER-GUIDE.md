@@ -6,7 +6,7 @@ Open the **Admin** from the app shortcut (long-press the app icon → *Admin*) o
 ## First time (5 minutes)
 
 1. Open `/admin` — you will be asked to create the **owner account** (name, email, password).
-2. **Settings → Business**: upload your logo, set phone, WhatsApp number, email, address,
+2. **Settings → Business**: upload your logo and a **home page cover photo** (a wide photo of your best work), set phone, WhatsApp number, email, address,
    working hours, Instagram / Facebook / Google Business links and the four highlight numbers
    (years of experience, projects completed…). Tap **Save settings**.
 3. **Settings → About Us**: write your story, add your photo and workshop photos.

@@ -9,6 +9,16 @@
         <div class="field"><label for="logo">Logo <span class="opt">(PNG with transparent background works best)</span></label><input id="logo" type="file" name="logo" accept="image/*">
           <% if (s.logo) { %><label class="check"><input type="checkbox" name="remove_logo" value="1"> Remove logo</label><% } %></div>
       </div>
+      <div class="field">
+        <label for="hero_image">Home page cover photo <span class="opt">(wide landscape photo, e.g. your best project or showroom)</span></label>
+        <div class="cover-row">
+          <img src="<%= s.hero_image ? media(s.hero_image_md || s.hero_image) : '/assets/img/cover-default-md.webp' %>" alt="Current cover" class="cover-prev">
+          <div>
+            <input id="hero_image" type="file" name="hero_image" accept="image/*">
+            <% if (s.hero_image) { %><label class="check"><input type="checkbox" name="remove_hero_image" value="1"> Remove and use the default cover</label><% } else { %><p class="hint">Showing the default cover. Upload your own photo to replace it.</p><% } %>
+          </div>
+        </div>
+      </div>
       <div class="grid-2">
         <div class="field"><label for="name">Business name</label><input id="name" name="name" value="<%= s.name %>" required></div>
         <div class="field"><label for="tagline">Tagline</label><input id="tagline" name="tagline" value="<%= s.tagline %>"></div>

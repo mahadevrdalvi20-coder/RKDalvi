@@ -277,6 +277,8 @@ const DEFAULT_SETTINGS = {
     'Not sure yet',
   ]),
   client_types: JSON.stringify(['Hotel', 'Resort', 'Restaurant / Café', 'Builder', 'Architect / Designer', 'Home', 'Office', 'Other']),
+  hero_image: '',
+  hero_image_md: '',
   chat_enabled: '1',
   chat_welcome: '',
   vapid_public: '',
