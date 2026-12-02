@@ -505,3 +505,4 @@ input[type=file] { width: 100%; font-size: .92rem; padding: 10px; border: 1.5px 
   .chat-panel { position: fixed; top: var(--header-h); right: 0; bottom: calc(67px + env(safe-area-inset-bottom)); left: 0; width: 100%; height: auto; border-radius: 0; transform-origin: top center; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
   .chat.is-open .chat-fab { display: none; }
 }
+.hero-cover img { object-position: 64% 50%; }

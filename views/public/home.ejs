@@ -6,7 +6,7 @@
      const coverMd = s.hero_image ? media(s.hero_image_md || s.hero_image) : '/assets/img/cover-default-md.webp';
      const slideCount = 1 + heroSlides.length; %>
   <div class="hero-slides" data-slideshow>
-    <div class="hero-slide is-active">
+    <div class="hero-slide hero-cover is-active">
       <picture>
         <source media="(max-width: 900px)" srcset="<%= coverMd %>">
         <img src="<%= coverFull %>" alt="<%= s.name %> — furniture and interiors" fetchpriority="high" decoding="async">
