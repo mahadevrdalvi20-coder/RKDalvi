@@ -10,6 +10,24 @@ const auth = require('./auth');
 const util = require('./util');
 const repo = require('./repo');
 const icons = require('./icons');
+const fs = require('fs');
+const crypto = require('crypto');
+
+// Versioned asset URLs (/assets/js/chat.js?v=ab12cd34): the version changes whenever the file
+// changes, so browsers never mix a new page with an old cached script or stylesheet.
+const assetVersions = new Map();
+function asset(rel) {
+  let v = assetVersions.get(rel);
+  if (!v || !config.isProd) {
+    try {
+      v = crypto.createHash('md5').update(fs.readFileSync(path.join(config.root, 'public', rel))).digest('hex').slice(0, 10);
+    } catch {
+      v = 'x';
+    }
+    assetVersions.set(rel, v);
+  }
+  return `/assets/${rel}?v=${v}`;
+}
 
 function createApp() {
   const app = express();
@@ -52,7 +70,12 @@ function createApp() {
 
   // ---- static files ----
   const year = 365 * 24 * 3600 * 1000;
-  app.use('/assets', express.static(path.join(config.root, 'public'), { maxAge: config.isProd ? '7d' : 0 }));
+  app.use('/assets', (req, res, next) => {
+    // versioned URLs never change content -> cache for a year; unversioned ones revalidate
+    res.set('Cache-Control', req.query.v ? 'public, max-age=31536000, immutable' : 'public, max-age=0, must-revalidate');
+    next();
+  });
+  app.use('/assets', express.static(path.join(config.root, 'public'), { cacheControl: false }));
   app.use('/media', express.static(config.mediaDir, { maxAge: year, immutable: true, index: false, dotfiles: 'deny' }));
   app.use('/vendor', express.static(path.join(config.root, 'public/vendor'), { maxAge: '30d' }));
   app.use('/fonts', express.static(path.join(config.root, 'public/fonts'), { maxAge: year, immutable: true }));
@@ -109,6 +132,7 @@ function createApp() {
     res.locals.config = config;
     res.locals.u = util;
     res.locals.icon = icons.icon;
+    res.locals.asset = asset;
     res.locals.admin = req.admin || null;
     res.locals.csrf = req.csrfToken || '';
     res.locals.path = req.path;

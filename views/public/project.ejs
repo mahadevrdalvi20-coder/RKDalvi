@@ -1,5 +1,5 @@
 <% const extraHead = '<link rel="stylesheet" href="/vendor/photoswipe/photoswipe.css">';
-   const extraScripts = '<script type="module" src="/assets/js/gallery.js"></script>'; %>
+   const extraScripts = `<script type="module" src="${asset('js/gallery.js')}"></script>`; %>
 <%- include('../partials/head', { extraHead }) %>
 <%- include('../partials/header') %>
 <% if (isPreview) { %><div class="preview-bar">Preview — this project is <strong><%= p.status %></strong> and not visible to visitors. <a href="/admin/projects/<%= p.id %>">Back to editor</a></div><% } %>

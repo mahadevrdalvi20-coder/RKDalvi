@@ -1,5 +1,5 @@
 /* R. K. DALVI service worker: offline support, fast repeat visits, admin push notifications */
-const VERSION = 'rkd-v1';
+const VERSION = 'rkd-v2';
 const STATIC = `${VERSION}-static`;
 const IMAGES = `${VERSION}-images`;
 const PAGES = `${VERSION}-pages`;

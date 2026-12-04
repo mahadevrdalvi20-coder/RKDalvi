@@ -8,8 +8,8 @@
 <title><%= title ? title + ' · ' : '' %>Admin · <%= s.name %></title>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/assets/img/favicon.png" type="image/png">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/admin.css">
+<link rel="stylesheet" href="<%= asset('css/site.css') %>">
+<link rel="stylesheet" href="<%= asset('css/admin.css') %>">
 </head>
 <body class="admin <%= typeof bare !== 'undefined' && bare ? 'admin-bare' : '' %>" data-csrf="<%= csrf %>">
 <% if (!(typeof bare !== 'undefined' && bare) && admin) { %>

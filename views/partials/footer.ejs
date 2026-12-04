@@ -46,7 +46,7 @@
   <a href="/contact" class="ab-quote"><%- icon('file') %><span>Get a Quote</span></a>
 </nav>
 <%- include('chat') %>
-<script src="/assets/js/site.js" defer></script>
+<script src="<%= asset('js/site.js') %>" defer></script>
 <% if (typeof extraScripts !== 'undefined') { %><%- extraScripts %><% } %>
 </body>
 </html>

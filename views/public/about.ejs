@@ -1,5 +1,5 @@
 <% const extraHead = '<link rel="stylesheet" href="/vendor/photoswipe/photoswipe.css">';
-   const extraScripts = '<script type="module" src="/assets/js/gallery.js"></script>'; %>
+   const extraScripts = `<script type="module" src="${asset('js/gallery.js')}"></script>`; %>
 <%- include('../partials/head', { extraHead }) %>
 <%- include('../partials/header') %>
 <section class="page-hero">
