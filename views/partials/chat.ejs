@@ -3,7 +3,8 @@
   <div class="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
     <header class="chat-head">
       <span class="chat-avatar" aria-hidden="true">RK</span>
-      <div><strong id="chat-title"><%= s.name %></strong><small><span class="chat-dot"></span> Usually replies instantly</small></div>
+      <div><strong id="chat-title"><%= s.name %></strong><small><span class="chat-dot"></span> Online</small></div>
+      <button type="button" class="chat-new" data-chat-new title="Start a new chat" aria-label="Start a new chat"><%- icon('refresh') %><span>New chat</span></button>
       <button type="button" class="chat-x" data-chat-close aria-label="Close chat"><%- icon('x') %></button>
     </header>
     <div class="chat-log" data-chat-log aria-live="polite"></div>

@@ -126,12 +126,22 @@
 
   form.addEventListener('submit', function (e) { e.preventDefault(); send(input.value); });
 
+  // Start a fresh conversation (after closing the chat, or with the "New chat" button)
+  function resetChat() {
+    state.messages = [];
+    busy = false;
+    try { sessionStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    cbForm.reset(); hideCallback(); input.value = '';
+  }
+
   function setOpen(open) {
+    if (!open && state.open) resetChat(); // closing ends the conversation; next time starts fresh
     state.open = open;
     root.classList.toggle('is-open', open);
     fab.setAttribute('aria-expanded', String(open));
     if (open) { renderAll(); setTimeout(function () { if (window.innerWidth > 640) input.focus(); }, 50); }
   }
+  root.querySelector('[data-chat-new]').addEventListener('click', function () { resetChat(); renderAll(); input.focus(); });
   fab.addEventListener('click', function () { setOpen(!state.open); });
   root.querySelector('[data-chat-close]').addEventListener('click', function () { setOpen(false); fab.focus(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) { setOpen(false); fab.focus(); } });

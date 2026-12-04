@@ -455,7 +455,12 @@ input[type=file] { width: 100%; font-size: .92rem; padding: 10px; border: 1.5px 
 .chat-head small { display: flex; align-items: center; gap: 6px; opacity: .8; font-size: .78rem; }
 .chat-dot { width: 8px; height: 8px; border-radius: 99px; background: #4ade80; }
 .chat-avatar { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--brass); font: 700 .95rem var(--serif); flex: none; }
-.chat-x { margin-left: auto; width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .1); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.chat-head > div { min-width: 0; }
+.chat-head small { white-space: nowrap; }
+.chat-new { white-space: nowrap; flex: none; margin-left: auto; height: 36px; padding: 0 12px; border: 1px solid rgba(255, 255, 255, .25); border-radius: 99px; background: transparent; color: #fbe7c3; display: inline-flex; align-items: center; gap: 6px; font: 600 .8rem var(--sans); cursor: pointer; }
+.chat-new:hover { background: rgba(255, 255, 255, .12); }
+.chat-new .ic { width: 15px; height: 15px; }
+.chat-x { width: 40px; height: 40px; border: 0; border-radius: 10px; background: rgba(255, 255, 255, .1); color: #fff; display: grid; place-items: center; cursor: pointer; }
 .chat-x:hover { background: rgba(255, 255, 255, .2); }
 .chat-log { flex: 1; overflow-y: auto; padding: 16px 14px 8px; display: flex; flex-direction: column; gap: 10px; background: var(--cream); overscroll-behavior: contain; }
 .chat-msg { display: flex; flex-direction: column; max-width: 88%; }
@@ -500,6 +505,8 @@ input[type=file] { width: 100%; font-size: .92rem; padding: 10px; border: 1.5px 
 @media (max-width: 760px) {
   .chat { right: 12px; top: calc(var(--header-h) + 10px); }
   .chat-fab { height: 50px; padding: 0 5px; font-size: .95rem; }
+  .chat-new span { display: none; }
+  .chat-new { width: 40px; padding: 0; justify-content: center; }
   .chat-fab svg { width: 38px; height: 38px; padding: 8px; }
   /* full width between the header and the bottom Call / WhatsApp / Quote bar */
   .chat-panel { position: fixed; top: var(--header-h); right: 0; bottom: calc(67px + env(safe-area-inset-bottom)); left: 0; width: 100%; height: auto; border-radius: 0; transform-origin: top center; box-shadow: 0 8px 24px rgba(0, 0, 0, .12); }
