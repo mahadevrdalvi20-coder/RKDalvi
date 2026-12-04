@@ -137,19 +137,9 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) { setOpen(false); fab.focus(); } });
   // Let other buttons on the page open the chat: <a data-open-chat>
   document.addEventListener('click', function (e) { if (e.target.closest('[data-open-chat]')) { e.preventDefault(); setOpen(true); } });
-  // Hide the label after a few seconds on phones
-  setTimeout(function () { root.classList.add('fab-compact'); }, 6000);
-
-  // "Need help?" bubble: shown once per visit, a few seconds after the page loads
-  var teaser = root.querySelector('[data-chat-teaser]');
+  // the small glowing dot disappears once the visitor has opened the chat
   var seen = false;
   try { seen = sessionStorage.getItem('rkd_chat_seen') === '1'; } catch (e) { /* ignore */ }
   if (seen || state.messages.length) root.classList.add('seen');
-  function markSeen() { root.classList.remove('show-teaser'); root.classList.add('seen'); try { sessionStorage.setItem('rkd_chat_seen', '1'); } catch (e) { /* ignore */ } }
-  if (!seen && teaser) {
-    setTimeout(function () { if (!state.open) root.classList.add('show-teaser'); }, 3500);
-    setTimeout(function () { root.classList.remove('show-teaser'); }, 15000);
-    teaser.addEventListener('click', function (e) { if (e.target.closest('[data-teaser-close]')) { markSeen(); return; } markSeen(); setOpen(true); });
-  }
-  fab.addEventListener('click', markSeen);
+  fab.addEventListener('click', function () { root.classList.add('seen'); try { sessionStorage.setItem('rkd_chat_seen', '1'); } catch (e) { /* ignore */ } });
 })();
